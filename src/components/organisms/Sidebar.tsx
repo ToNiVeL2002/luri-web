@@ -1,6 +1,8 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { LayoutDashboard, Users, Store, UserPlus, X } from 'lucide-react';
+import iconImg from '../../assets/icon.webp';
+import logoMujerImg from '../../assets/logo-mujer.webp';
 
 export interface SidebarProps {
   isOpen?: boolean;
@@ -52,7 +54,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
         {/* Brand Header */}
         <div className="p-5 border-b border-slate-100 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src="/icon.webp" alt="LURi" className="w-9 h-9 rounded-xl shadow-xs" />
+            <img src={iconImg} alt="LURi" className="w-9 h-9 rounded-xl shadow-xs" />
             <div className="flex flex-col">
               <span className="font-black text-lg tracking-tight text-[#671F8D] leading-tight">
                 LURi
@@ -116,7 +118,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
         <div className="p-4 border-t border-slate-100 bg-[#FDFCF7]/60">
           <div className="flex items-center gap-3">
             <img
-              src="/logo-mujer.webp"
+              src={logoMujerImg}
               alt="LURi Mujer"
               className="w-8 h-8 rounded-lg object-contain opacity-85"
             />

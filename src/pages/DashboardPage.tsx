@@ -15,6 +15,7 @@ import {
   HeartHandshake,
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import logoMujerImg from '../assets/logo-mujer.webp';
 
 export const DashboardPage: React.FC = () => {
   const navigate = useNavigate();
@@ -65,7 +66,7 @@ export const DashboardPage: React.FC = () => {
 
         {/* Decorative background watermark */}
         <div className="absolute right-0 bottom-0 top-0 opacity-10 pointer-events-none flex items-center justify-end pr-6">
-          <img src="/logo-mujer.webp" alt="" className="h-48 object-contain" />
+          <img src={logoMujerImg} alt="" className="h-48 object-contain" />
         </div>
       </div>
 

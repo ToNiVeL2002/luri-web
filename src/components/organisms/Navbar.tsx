@@ -2,6 +2,7 @@ import React from 'react';
 import { isSupabaseConfigured } from '../../lib/supabase';
 import { Badge } from '../atoms/Badge';
 import { Database, Menu } from 'lucide-react';
+import iconImg from '../../assets/icon.webp';
 
 export interface NavbarProps {
   onToggleSidebar?: () => void;
@@ -24,7 +25,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleSidebar }) => {
 
           <div className="flex items-center gap-2.5">
             <img
-              src="/icon.webp"
+              src={iconImg}
               alt="LURi Logo"
               className="w-8 h-8 rounded-lg object-contain shadow-xs"
             />
