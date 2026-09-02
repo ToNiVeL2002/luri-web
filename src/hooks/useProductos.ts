@@ -26,7 +26,7 @@ export const useProductos = (selectedUserId?: number | null) => {
   const { success, error: notifyError } = useNotification();
 
   // Cargar categorías disponibles mediante RPC fn_obtener_categorias
-  const fetchCategorias = useCallback(async () => {
+  const fetchCategorias = useCallback(async (): Promise<Categoria[]> => {
     try {
       const { data, error: catError } = await supabase.rpc('fn_obtener_categorias');
 
@@ -38,12 +38,14 @@ export const useProductos = (selectedUserId?: number | null) => {
           .order('nombre', { ascending: true });
 
         if (tableError) throw catError;
-        setCategorias(tableData || []);
-        return tableData || [];
+        const res: Categoria[] = (tableData as Categoria[]) || [];
+        setCategorias(res);
+        return res;
       }
 
-      setCategorias(data || []);
-      return data || [];
+      const res: Categoria[] = (data as Categoria[]) || [];
+      setCategorias(res);
+      return res;
     } catch (err: any) {
       console.error('Error cargando categorías:', err);
       return [];
@@ -170,9 +172,9 @@ export const useProductos = (selectedUserId?: number | null) => {
 
     try {
       // 1. Obtener categorías actuales para armar mapa
-      const currentCats = await fetchCategorias();
+      const currentCats: Categoria[] = await fetchCategorias();
       const categoriesMap = new Map<string, number>();
-      currentCats.forEach((c) => {
+      currentCats.forEach((c: Categoria) => {
         categoriesMap.set(c.nombre.trim().toLowerCase(), c.id_categoria);
       });
 
