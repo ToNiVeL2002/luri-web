@@ -59,3 +59,59 @@ export interface NewAsignacion {
   id_feria: number;
   is_activo?: boolean;
 }
+
+export interface Categoria {
+  id_categoria: number;
+  nombre: string;
+  fecre: string;
+}
+
+export interface Producto {
+  id_producto: number;
+  nombre: string;
+  path_imagen: string | null;
+  id_categoria: number;
+  id_usuario: number;
+  is_habilitado: boolean;
+  fecre: string;
+  femod?: string;
+  nombre_categoria?: string;
+  cat_categorias?: {
+    nombre: string;
+  };
+  cat_usuarios?: {
+    nombre: string;
+    apellido: string;
+  };
+}
+
+export interface NewProducto {
+  nombre: string;
+  path_imagen?: string | null;
+  id_categoria: number;
+  id_usuario: number;
+  is_habilitado?: boolean;
+}
+
+export interface ColumnMapping {
+  nombreCol: string;
+  categoriaCol: string;
+  habilitadoCol?: string;
+}
+
+export interface ParsedExcelRow {
+  index: number;
+  nombre: string;
+  categoria: string;
+  is_habilitado: boolean;
+  selected: boolean;
+  isValid: boolean;
+  errors: string[];
+}
+
+export interface ImportSummary {
+  totalRows: number;
+  selectedRows: number;
+  categoriesToCreate: string[];
+  existingCategories: string[];
+}

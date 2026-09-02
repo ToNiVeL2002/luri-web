@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Users, Store, UserPlus, X } from 'lucide-react';
+import { LayoutDashboard, Users, Store, UserPlus, Package, X } from 'lucide-react';
 import iconImg from '../../assets/icon.webp';
 import logoMujerImg from '../../assets/logo-mujer.webp';
 
@@ -21,6 +21,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
       path: '/usuarios',
       icon: <Users className="w-5 h-5" />,
       description: 'Gestión de cat_usuarios',
+    },
+    {
+      name: 'Productos',
+      path: '/productos',
+      icon: <Package className="w-5 h-5" />,
+      description: 'Gestión y carga Excel',
     },
     {
       name: 'Ferias',

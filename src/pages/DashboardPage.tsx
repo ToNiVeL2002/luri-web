@@ -48,7 +48,16 @@ export const DashboardPage: React.FC = () => {
           <Button
             variant="secondary"
             size="md"
+            onClick={() => navigate('/productos')}
+            icon={<Sparkles className="w-4 h-4" />}
+          >
+            Cargar Productos Excel
+          </Button>
+          <Button
+            variant="outline"
+            size="md"
             onClick={() => navigate('/usuarios')}
+            className="bg-white/10 text-white border-white/20 hover:bg-white/20"
             icon={<Users className="w-4 h-4" />}
           >
             Ver Usuarios
